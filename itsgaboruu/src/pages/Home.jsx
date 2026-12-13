@@ -34,6 +34,7 @@ import {
   SiGit,
   SiExpress,
   SiExpo,
+  SiAngular,
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 import { TbSql, TbBrandCSharp } from "react-icons/tb";
@@ -54,6 +55,7 @@ const skillsData = {
   },
   frameworks: {
     skills: [
+      { Icon: SiAngular, name: "Angular", color: "#DD0031" },
       { Icon: SiReact, name: "React", color: "#61DAFB" },
       { Icon: SiReact, name: "React Native", color: "#61DAFB" },
       { Icon: SiNodedotjs, name: "Node.js", color: "#339933" },

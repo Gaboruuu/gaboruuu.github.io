@@ -6,6 +6,25 @@ import { useTranslation } from "react-i18next";
 const timelineData = [
   {
     type: "work",
+    title: "Software Engineer I",
+    titleRo: "Inginer Software I",
+    subtitle: "Yardi (CommercialCafe)",
+    location: "Cluj-Napoca",
+    date: "October 2026 – Present",
+    dateRo: "Octombrie 2026 – Prezent",
+    description: [
+      "Promoted to a full-time role after completing my internship",
+      "Develop full-stack features for CommercialCafe, a commercial real estate listing platform",
+      "Build user interfaces in Angular and back-end services in .NET, working in an Agile team",
+    ],
+    descriptionRo: [
+      "Promovat într-un rol full-time după finalizarea stagiului",
+      "Dezvolt funcționalități full-stack pentru CommercialCafe, o platformă de anunțuri imobiliare comerciale",
+      "Construiesc interfețe în Angular și servicii back-end în .NET, într-o echipă Agile",
+    ],
+  },
+  {
+    type: "work",
     title: "Software Engineering Intern",
     titleRo: "Stagiar Inginerie Software",
     subtitle: "Yardi (PropertyShark)",
