@@ -547,6 +547,8 @@ export default function Home() {
                   justifyItems: "center",
                   alignItems: "start",
                   overflow: "visible",
+                  // Touch screens show the names under the icons: leave room for them
+                  "@media (hover: none)": { rowGap: 4.5, pb: 3 },
                 }}
               >
                 {category.skills.map(({ Icon, name, color }, index) => (
@@ -626,6 +628,24 @@ export default function Home() {
                         transition: "all 0.3s ease",
                         zIndex: 100,
                         boxShadow: `0 2px 8px rgba(0,0,0,0.3)`,
+                        // No hover on touch screens: show the name as a label under the icon
+                        "@media (hover: none)": {
+                          top: "calc(100% + 6px)",
+                          width: "calc(100% + 16px)",
+                          opacity: 1,
+                          background: "none",
+                          border: "none",
+                          boxShadow: "none",
+                          p: 0,
+                          whiteSpace: "normal",
+                          textAlign: "center",
+                          lineHeight: 1.1,
+                          "& .MuiTypography-root": {
+                            fontSize: "0.65rem",
+                            fontWeight: 500,
+                            color: theme.palette.text.secondary,
+                          },
+                        },
                       }}
                     >
                       <Typography
