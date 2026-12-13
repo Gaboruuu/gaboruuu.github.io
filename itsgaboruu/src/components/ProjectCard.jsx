@@ -45,10 +45,7 @@ export default function ProjectCard({ project: rawProject, variant = "default", 
         maxWidth: 400,
         width: "100%",
         borderRadius: 3,
-        boxShadow:
-          theme.palette.mode === "light"
-            ? "0 6px 24px rgba(76, 29, 149, 0.08)"
-            : "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+        boxShadow: theme.custom.shadows.card,
         display: "flex",
         flexDirection: "column",
         cursor: "pointer",

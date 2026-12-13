@@ -12,9 +12,7 @@ export default function Footer() {
       sx={{
         mt: 16,
         py: 4,
-        border: `1px solid ${
-          theme.palette.divider || "rgba(255, 255, 255, 0.12)"
-        }`,
+        border: `1px solid ${theme.palette.divider}`,
         display: "flex",
         flexWrap: "wrap",
         alignItems: "center",

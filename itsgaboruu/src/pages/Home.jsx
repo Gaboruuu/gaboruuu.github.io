@@ -347,7 +347,6 @@ export default function Home() {
       >
         <AnimatedGradientText
           variant="h3"
-          colors={{ start: "#8800ffff", middle: "#7461b3ff", end: "#8800ffff" }}
           sx={{
             transform: areProjectsVisible
               ? "translateY(0)"
@@ -396,7 +395,6 @@ export default function Home() {
       >
         <AnimatedGradientText
           variant="h3"
-          colors={{ start: "#8800ffff", middle: "#7461b3ff", end: "#8800ffff" }}
           sx={{
             textAlign: "center",
             transform: isEducationVisible
@@ -439,12 +437,11 @@ export default function Home() {
           mt: { xs: 4, md: 6 },
           position: "relative",
           background:
-            "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(136,0,255,0.05) 50%, rgba(0,0,0,0) 100%)",
+            `linear-gradient(180deg, transparent 0%, ${theme.palette.sectionTint} 50%, transparent 100%)`,
         }}
       >
         <AnimatedGradientText
           variant="h3"
-          colors={{ start: "#8800ffff", middle: "#7461b3ff", end: "#8800ffff" }}
           sx={{
             textAlign: "center",
             transform: areSkillsVisible ? "translateY(0)" : "translateY(20px)",
@@ -602,10 +599,7 @@ export default function Home() {
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          filter:
-                            theme.palette.mode === "light"
-                              ? "none"
-                              : "drop-shadow(0 2px 4px rgba(0,0,0,0.3))",
+                          filter: theme.custom.shadows.icon,
                           transition: "all 0.3s ease",
                         }}
                       >
@@ -630,10 +624,7 @@ export default function Home() {
                           opacity: 0,
                           transition: "all 0.3s ease",
                           zIndex: 100,
-                          boxShadow:
-                            theme.palette.mode === "light"
-                              ? "0 2px 8px rgba(76, 29, 149, 0.12)"
-                              : "0 2px 8px rgba(0,0,0,0.3)",
+                          boxShadow: theme.custom.shadows.popover,
                           // No hover on touch screens: show the name as a label under the icon
                           "@media (hover: none)": {
                             top: "calc(100% + 6px)",

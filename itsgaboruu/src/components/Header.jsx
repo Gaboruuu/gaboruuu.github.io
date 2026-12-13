@@ -50,9 +50,7 @@ const Header = () => {
         top: 20,
         margin: "0 auto",
         borderRadius: 3,
-        border: `1px solid ${
-          theme.palette.mode === "dark" ? "grey" : theme.palette.divider
-        }`,
+        border: `1px solid ${theme.palette.headerBorder}`,
         "&:hover": {
           transform: "scale(1.1)",
           boxShadow: `0 1px 10px ${theme.palette.primary.main}`,

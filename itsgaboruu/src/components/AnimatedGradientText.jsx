@@ -9,14 +9,8 @@ export default function AnimatedGradientText({
 }) {
   const theme = useTheme();
 
-  // Default colors based on theme if not provided
-  const defaultColors = {
-    start: theme.palette.primary.main,
-    middle: theme.palette.primary.light,
-    end: theme.palette.primary.main,
-  };
-
-  const gradientColors = colors || defaultColors;
+  // Defaults to the theme's heading gradient
+  const gradientColors = colors || theme.palette.headingGradient;
 
   return (
     <Typography

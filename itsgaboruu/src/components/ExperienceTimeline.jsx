@@ -171,7 +171,7 @@ export default function ExperienceTimeline({ isVisible }) {
                 },
               }}
             >
-              <Icon sx={{ fontSize: 20, color: "#fff" }} />
+              <Icon sx={{ fontSize: 20, color: theme.palette.primary.contrastText }} />
             </Box>
 
             {/* RIGHT SIDE */}

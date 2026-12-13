@@ -24,6 +24,16 @@ const darkPalette = {
     secondary: "#9CA3AF", // Cool grey
     disabled: "#6B7280",
   },
+  // Custom keys (not MUI built-ins), read as theme.palette.<key>
+  headingGradient: { start: "#8800FF", middle: "#7461B3", end: "#8800FF" },
+  sectionTint: "rgba(136, 0, 255, 0.05)", // faint purple band behind sections
+  headerBorder: "grey",
+};
+
+const darkShadows = {
+  card: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+  popover: "0 2px 8px rgba(0, 0, 0, 0.3)",
+  icon: "drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3))", // CSS filter
 };
 
 // Light: "Lavender Paper" - soft violet-tinted white with the same accent family
@@ -58,13 +68,25 @@ const lightPalette = {
     disabled: "#B8B4C6",
     disabledBackground: "#ECE9F3",
   },
+  headingGradient: { start: "#8800FF", middle: "#7461B3", end: "#8800FF" },
+  sectionTint: "rgba(136, 0, 255, 0.05)",
+  headerBorder: "rgba(76, 29, 149, 0.12)",
+};
+
+const lightShadows = {
+  card: "0 6px 24px rgba(76, 29, 149, 0.08)",
+  popover: "0 2px 8px rgba(76, 29, 149, 0.12)",
+  icon: "none",
 };
 
 export const createAppTheme = (mode = "dark") => {
   const selectedPalette = mode === "light" ? lightPalette : darkPalette;
+  const shadows = mode === "light" ? lightShadows : darkShadows;
 
   return createTheme({
     palette: selectedPalette,
+    // Custom shadow tokens: theme.custom.shadows.card / .popover / .icon
+    custom: { shadows },
     typography: {
       fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
     },
