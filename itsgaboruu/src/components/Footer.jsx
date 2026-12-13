@@ -30,7 +30,7 @@ export default function Footer() {
           color={theme.palette.text.primary}
           sx={{ px: 2 }}
         >
-          Gaboruu
+          Gabor Gabriel
         </Typography>
         <Typography
           variant="body2"
