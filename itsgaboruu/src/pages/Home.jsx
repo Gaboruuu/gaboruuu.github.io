@@ -44,7 +44,7 @@ const skillsData = {
     skills: [
       { Icon: SiCplusplus, name: "C++", color: "#00599C" },
       { Icon: TbBrandCSharp, name: "C#", color: "#239120" },
-      { Icon: SiC, name: "C", color: "#A8B9CC" },
+      { Icon: SiC, name: "C", color: "#A8B9CC", lightColor: "#5C6F8A" },
       { Icon: FaJava, name: "Java", color: "#007396" },
       { Icon: SiPython, name: "Python", color: "#3776AB" },
       { Icon: SiJavascript, name: "JavaScript", color: "#F7DF1E" },
@@ -56,11 +56,11 @@ const skillsData = {
   frameworks: {
     skills: [
       { Icon: SiAngular, name: "Angular", color: "#DD0031" },
-      { Icon: SiReact, name: "React", color: "#61DAFB" },
-      { Icon: SiReact, name: "React Native", color: "#61DAFB" },
+      { Icon: SiReact, name: "React", color: "#61DAFB", lightColor: "#087EA4" },
+      { Icon: SiReact, name: "React Native", color: "#61DAFB", lightColor: "#087EA4" },
       { Icon: SiNodedotjs, name: "Node.js", color: "#339933" },
-      { Icon: SiExpress, name: "Express.js", color: "#d9ff00" },
-      { Icon: SiExpo, name: "Expo", color: "#ffffff" },
+      { Icon: SiExpress, name: "Express.js", color: "#d9ff00", lightColor: "#1E1B2E" },
+      { Icon: SiExpo, name: "Expo", color: "#ffffff", lightColor: "#1E1B2E" },
       { Icon: SiDotnet, name: ".NET", color: "#512BD4" },
       { Icon: SiQt, name: "Qt", color: "#41CD52" },
     ],
@@ -94,16 +94,19 @@ export default function Home() {
           // bgcolor: theme.palette.background.default,
         }}
       >
-        <Aurora
-          colorStops={[
-            theme.palette.primary.main,
-            theme.palette.background.default,
-            theme.palette.primary.main,
-          ]}
-          blend={0.5}
-          amplitude={1}
-          speed={0.5}
-        />
+        {/* The aurora is tuned for a black background; skip it in light mode */}
+        {theme.palette.mode === "dark" && (
+          <Aurora
+            colorStops={[
+              theme.palette.primary.main,
+              theme.palette.background.default,
+              theme.palette.primary.main,
+            ]}
+            blend={0.5}
+            amplitude={1}
+            speed={0.5}
+          />
+        )}
         <Box
           sx={{
             position: "absolute",
@@ -224,11 +227,10 @@ export default function Home() {
                 </Typography>
                 <Box
                   sx={{
-                    display: "inline-flex",
-                    flexDirection: { xs: "column", sm: "row" },
-                    alignItems: "center",
-                    justifyContent: { xs: "center", md: "flex-start" },
-                    gap: { xs: 0.5, sm: 1.5 },
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: { xs: "center", md: "flex-start" },
+                    gap: 0.5,
                     mb: 2,
                   }}
                 >
@@ -243,19 +245,10 @@ export default function Home() {
                   >
                     {t("home.title")}
                   </Typography>
-                  <Box
-                    sx={{
-                      display: { xs: "none", sm: "block" },
-                      width: "4px",
-                      height: "4px",
-                      borderRadius: "50%",
-                      bgcolor: theme.palette.primary.main,
-                    }}
-                  />
                   <Typography
                     variant="h6"
                     sx={{
-                      color: theme.palette.primary.main,
+                      color: theme.palette.text.secondary,
                       fontWeight: 400,
                       fontSize: { xs: "16px", sm: "18px", md: "20px" },
                       letterSpacing: "0.05em",
@@ -297,7 +290,7 @@ export default function Home() {
                   variant="contained"
                   sx={{
                     bgcolor: theme.palette.primary.main,
-                    color: theme.palette.text.primary,
+                    color: theme.palette.primary.contrastText,
                     borderRadius: 3,
                     px: 3,
                     py: 1,
@@ -551,116 +544,130 @@ export default function Home() {
                   "@media (hover: none)": { rowGap: 4.5, pb: 3 },
                 }}
               >
-                {category.skills.map(({ Icon, name, color }, index) => (
-                  <Box
-                    key={index}
-                    sx={{
-                      position: "relative",
-                      // Scales down with the card on narrow screens, up to its full size
-                      width: "100%",
-                      maxWidth: { xs: 55, sm: 65, md: 70 },
-                      aspectRatio: "1",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: `${theme.palette.background.default}cc`,
-                      border: `1px solid ${theme.palette.primary.main}18`,
-                      borderRadius: 1.5,
-                      cursor: "pointer",
-                      transform: areSkillsVisible ? "scale(1)" : "scale(0.8)",
-                      opacity: areSkillsVisible ? 1 : 0,
-                      transition: `all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) ${
-                        categoryIndex * 0.15 + index * 0.05 + 0.5
-                      }s`,
-                      "&::before": {
-                        content: '""',
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        background: `radial-gradient(circle at 50% 50%, ${color}12 0%, transparent 70%)`,
-                        opacity: 0,
-                        transition: "opacity 0.3s ease",
-                        borderRadius: 1.5,
-                      },
-                      "&:hover": {
-                        transform: "translateY(-6px) scale(1.05)",
-                        borderColor: color,
-                        "&::before": {
-                          opacity: 1,
-                        },
-                        "& .skill-name": {
-                          opacity: 1,
-                        },
-                      },
-                    }}
-                  >
+                {category.skills.map(
+                  ({ Icon, name, color: brandColor, lightColor }, index) => {
+                  // Some brand colours (white, neon) disappear on a light background
+                  const color =
+                    theme.palette.mode === "light" && lightColor
+                      ? lightColor
+                      : brandColor;
+                  return (
                     <Box
+                      key={index}
                       sx={{
-                        fontSize: { xs: "30px", sm: "36px", md: "40px" },
+                        position: "relative",
+                        // Scales down with the card on narrow screens, up to its full size
+                        width: "100%",
+                        maxWidth: { xs: 55, sm: 65, md: 70 },
+                        aspectRatio: "1",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.3))",
-                        transition: "all 0.3s ease",
-                      }}
-                    >
-                      <Icon
-                        color={color}
-                        style={{ width: "1em", height: "1em" }}
-                      />
-                    </Box>
-                    <Box
-                      className="skill-name"
-                      sx={{
-                        position: "absolute",
-                        top: -32,
-                        left: "50%",
-                        transform: "translateX(-50%)",
-                        background: `${theme.palette.background.paper}f5`,
-                        border: `1px solid ${theme.palette.primary.main}40`,
-                        borderRadius: 1,
-                        px: 1.2,
-                        py: 0.5,
-                        whiteSpace: "nowrap",
-                        opacity: 0,
-                        transition: "all 0.3s ease",
-                        zIndex: 100,
-                        boxShadow: `0 2px 8px rgba(0,0,0,0.3)`,
-                        // No hover on touch screens: show the name as a label under the icon
-                        "@media (hover: none)": {
-                          top: "calc(100% + 6px)",
-                          width: "calc(100% + 16px)",
-                          opacity: 1,
-                          background: "none",
-                          border: "none",
-                          boxShadow: "none",
-                          p: 0,
-                          whiteSpace: "normal",
-                          textAlign: "center",
-                          lineHeight: 1.1,
-                          "& .MuiTypography-root": {
-                            fontSize: "0.65rem",
-                            fontWeight: 500,
-                            color: theme.palette.text.secondary,
+                        background: `${theme.palette.background.default}cc`,
+                        border: `1px solid ${theme.palette.primary.main}18`,
+                        borderRadius: 1.5,
+                        cursor: "pointer",
+                        transform: areSkillsVisible ? "scale(1)" : "scale(0.8)",
+                        opacity: areSkillsVisible ? 1 : 0,
+                        transition: `all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) ${
+                          categoryIndex * 0.15 + index * 0.05 + 0.5
+                        }s`,
+                        "&::before": {
+                          content: '""',
+                          position: "absolute",
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          background: `radial-gradient(circle at 50% 50%, ${color}12 0%, transparent 70%)`,
+                          opacity: 0,
+                          transition: "opacity 0.3s ease",
+                          borderRadius: 1.5,
+                        },
+                        "&:hover": {
+                          transform: "translateY(-6px) scale(1.05)",
+                          borderColor: color,
+                          "&::before": {
+                            opacity: 1,
+                          },
+                          "& .skill-name": {
+                            opacity: 1,
                           },
                         },
                       }}
                     >
-                      <Typography
-                        variant="caption"
+                      <Box
                         sx={{
-                          fontSize: "0.7rem",
-                          fontWeight: 600,
-                          color: theme.palette.text.primary,
+                          fontSize: { xs: "30px", sm: "36px", md: "40px" },
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          filter:
+                            theme.palette.mode === "light"
+                              ? "none"
+                              : "drop-shadow(0 2px 4px rgba(0,0,0,0.3))",
+                          transition: "all 0.3s ease",
                         }}
                       >
-                        {name}
-                      </Typography>
+                        <Icon
+                          color={color}
+                          style={{ width: "1em", height: "1em" }}
+                        />
+                      </Box>
+                      <Box
+                        className="skill-name"
+                        sx={{
+                          position: "absolute",
+                          top: -32,
+                          left: "50%",
+                          transform: "translateX(-50%)",
+                          background: `${theme.palette.background.paper}f5`,
+                          border: `1px solid ${theme.palette.primary.main}40`,
+                          borderRadius: 1,
+                          px: 1.2,
+                          py: 0.5,
+                          whiteSpace: "nowrap",
+                          opacity: 0,
+                          transition: "all 0.3s ease",
+                          zIndex: 100,
+                          boxShadow:
+                            theme.palette.mode === "light"
+                              ? "0 2px 8px rgba(76, 29, 149, 0.12)"
+                              : "0 2px 8px rgba(0,0,0,0.3)",
+                          // No hover on touch screens: show the name as a label under the icon
+                          "@media (hover: none)": {
+                            top: "calc(100% + 6px)",
+                            width: "calc(100% + 16px)",
+                            opacity: 1,
+                            background: "none",
+                            border: "none",
+                            boxShadow: "none",
+                            p: 0,
+                            whiteSpace: "normal",
+                            textAlign: "center",
+                            lineHeight: 1.1,
+                            "& .MuiTypography-root": {
+                              fontSize: "0.65rem",
+                              fontWeight: 500,
+                              color: theme.palette.text.secondary,
+                            },
+                          },
+                        }}
+                      >
+                        <Typography
+                          variant="caption"
+                          sx={{
+                            fontSize: "0.7rem",
+                            fontWeight: 600,
+                            color: theme.palette.text.primary,
+                          }}
+                        >
+                          {name}
+                        </Typography>
+                      </Box>
                     </Box>
-                  </Box>
-                ))}
+                  );
+                })}
               </Box>
             </Card>
           ))}

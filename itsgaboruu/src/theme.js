@@ -1,123 +1,67 @@
 import { createTheme } from "@mui/material/styles";
 
-// Option 1: "Cyberpunk Dev" - High Contrast & Modern
-const cyberpunkPalette = {
-  dark: {
-    mode: "dark",
-    primary: {
-      main: "#8A2BE2", // BlueViolet
-      light: "#D946EF", // Magenta-purple for hover
-      dark: "#6B1FB0",
-    },
-    secondary: {
-      main: "#D946EF", // Secondary accent
-      light: "#F059FF",
-      dark: "#B835D0",
-    },
-    background: {
-      default: "#050505", // Almost pure black
-      paper: "#121212", // Cards/sections
-      header: "#050505",
-    },
-    text: {
-      primary: "#F3F4F6", // Off-white
-      secondary: "#9CA3AF", // Cool grey
-      disabled: "#6B7280",
-    },
+// Dark: "Cyberpunk Dev" - near-black with a violet accent
+const darkPalette = {
+  mode: "dark",
+  primary: {
+    main: "#8A2BE2", // BlueViolet
+    light: "#D946EF", // Magenta-purple for hover
+    dark: "#6B1FB0",
+    contrastText: "#FFFFFF",
   },
-  light: {
-    mode: "light",
-    primary: {
-      main: "#7C3AED", // Adjusted for light mode
-      light: "#A78BFA",
-      dark: "#5B21B6",
-    },
-    secondary: {
-      main: "#D946EF",
-      light: "#F0ABFC",
-      dark: "#A21CAF",
-    },
-    background: {
-      default: "#F9FAFB", // Light grey
-      paper: "#FFFFFF", // White cards
-      header: "#FFFFFF",
-    },
-    text: {
-      primary: "#111827", // Dark text
-      secondary: "#4B5563", // Medium grey
-      disabled: "#9CA3AF",
-    },
+  secondary: {
+    main: "#D946EF",
+    light: "#F059FF",
+    dark: "#B835D0",
+  },
+  background: {
+    default: "#050505", // Almost pure black
+    paper: "#121212", // Cards/sections
+    header: "#050505",
+  },
+  text: {
+    primary: "#F3F4F6", // Off-white
+    secondary: "#9CA3AF", // Cool grey
+    disabled: "#6B7280",
   },
 };
 
-// Option 2: "Royal Obsidian" - Elegant & Professional
-const royalObsidianPalette = {
-  dark: {
-    mode: "dark",
-    primary: {
-      main: "#8B5CF6", // Brighter violet for better visibility
-      light: "#A78BFA", // Soft purple
-      dark: "#7C3AED",
-    },
-    secondary: {
-      main: "#A78BFA", // Highlight/borders
-      light: "#C4B5FD",
-      dark: "#8B5CF6",
-    },
-    background: {
-      default: "#0F172A", // Very dark slate
-      paper: "#1E293B", // Dark slate grey for cards
-      header: "#0F172A",
-    },
-    text: {
-      primary: "#F1F5F9", // Brighter white for better readability
-      secondary: "#94A3B8", // Lighter muted text
-      disabled: "#64748B",
-    },
-    divider: "rgba(148, 163, 184, 0.12)", // Subtle divider
-    action: {
-      active: "#A78BFA",
-      hover: "rgba(139, 92, 246, 0.08)",
-      selected: "rgba(139, 92, 246, 0.16)",
-      disabled: "#475569",
-      disabledBackground: "#1E293B",
-    },
+// Light: "Lavender Paper" - soft violet-tinted white with the same accent family
+const lightPalette = {
+  mode: "light",
+  primary: {
+    main: "#7C3AED", // Violet 600: readable on white
+    light: "#A78BFA",
+    dark: "#5B21B6",
+    contrastText: "#FFFFFF",
   },
-  light: {
-    mode: "light",
-    primary: {
-      main: "#7C3AED",
-      light: "#A78BFA",
-      dark: "#5B21B6",
-    },
-    secondary: {
-      main: "#8B5CF6",
-      light: "#C4B5FD",
-      dark: "#6D28D9",
-    },
-    background: {
-      default: "#F8FAFC", // Very light slate
-      paper: "#FFFFFF", // White cards
-      header: "#FFFFFF",
-    },
-    text: {
-      primary: "#0F172A", // Dark slate
-      secondary: "#475569", // Medium slate
-      disabled: "#94A3B8",
-    },
+  secondary: {
+    main: "#C026D3",
+    light: "#E879F9",
+    dark: "#A21CAF",
+  },
+  background: {
+    default: "#F7F5FB", // Lavender-tinted off-white
+    paper: "#FFFFFF", // White cards
+    header: "#FFFFFF",
+  },
+  text: {
+    primary: "#1E1B2E", // Deep ink with a violet tint
+    secondary: "#5B5670",
+    disabled: "#9A96AB",
+  },
+  divider: "rgba(76, 29, 149, 0.12)",
+  action: {
+    active: "#7C3AED",
+    hover: "rgba(124, 58, 237, 0.06)",
+    selected: "rgba(124, 58, 237, 0.12)",
+    disabled: "#B8B4C6",
+    disabledBackground: "#ECE9F3",
   },
 };
 
-const palettes = {
-  cyberpunk: cyberpunkPalette,
-  royal: royalObsidianPalette,
-};
-
-export const createAppTheme = (mode = "dark", paletteType = "cyberpunk") => {
-  // For light mode, use Royal Obsidian's dark palette
-  // For dark mode, use Cyberpunk's dark palette
-  const selectedPalette =
-    mode === "dark" ? palettes.cyberpunk.dark : palettes.royal.dark;
+export const createAppTheme = (mode = "dark") => {
+  const selectedPalette = mode === "light" ? lightPalette : darkPalette;
 
   return createTheme({
     palette: selectedPalette,
@@ -188,4 +132,4 @@ export const createAppTheme = (mode = "dark", paletteType = "cyberpunk") => {
 };
 
 // Default export for backward compatibility
-export default createAppTheme("dark", "cyberpunk");
+export default createAppTheme("dark");

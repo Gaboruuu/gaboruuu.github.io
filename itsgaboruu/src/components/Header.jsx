@@ -36,6 +36,7 @@ const Header = () => {
       elevation={0}
       sx={{
         backgroundColor: theme.palette.background.default,
+        color: theme.palette.text.primary,
         backdropFilter: "blur(10px)",
         display: "flex",
         justifyContent: "center",

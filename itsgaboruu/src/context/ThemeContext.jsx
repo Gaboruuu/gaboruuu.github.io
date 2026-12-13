@@ -3,7 +3,6 @@ import React, {
   useState,
   useContext,
   useEffect,
-  useMemo,
 } from "react";
 
 const ThemeContext = createContext();
@@ -22,12 +21,6 @@ export const ThemeContextProvider = ({ children }) => {
     return localStorage.getItem("themeMode") || "dark";
   });
 
-  // Automatically select palette based on mode
-  // Dark mode = cyberpunk, Light mode = royal
-  const palette = useMemo(() => {
-    return mode === "dark" ? "cyberpunk" : "royal";
-  }, [mode]);
-
   // Save to localStorage whenever theme changes
   useEffect(() => {
     localStorage.setItem("themeMode", mode);
@@ -41,7 +34,6 @@ export const ThemeContextProvider = ({ children }) => {
     <ThemeContext.Provider
       value={{
         mode,
-        palette,
         toggleMode,
       }}
     >

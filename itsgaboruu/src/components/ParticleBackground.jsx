@@ -1,10 +1,11 @@
 import React, { useEffect, useState, useMemo } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
-import { Box } from "@mui/material";
-import theme from "../theme";
+import { Box, useTheme } from "@mui/material";
 
 const ParticleBackground = () => {
+  const theme = useTheme();
+  const accent = theme.palette.primary.main;
   const [init, setInit] = useState(false);
 
   useEffect(() => {
@@ -36,10 +37,10 @@ const ParticleBackground = () => {
       },
       particles: {
         color: {
-          value: theme.palette.primary.main,
+          value: accent,
         },
         links: {
-          color: theme.palette.primary.main,
+          color: accent,
           distance: 150,
           enable: true,
           opacity: 0.5,
@@ -73,7 +74,7 @@ const ParticleBackground = () => {
       },
       detectRetina: true,
     }),
-    []
+    [accent],
   );
 
   if (!init) {

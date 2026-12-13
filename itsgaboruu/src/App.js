@@ -26,8 +26,8 @@ function ScrollToTop() {
 }
 
 function AppContent() {
-  const { mode, palette } = useThemeMode();
-  const theme = useMemo(() => createAppTheme(mode, palette), [mode, palette]);
+  const { mode } = useThemeMode();
+  const theme = useMemo(() => createAppTheme(mode), [mode]);
 
   return (
     <ThemeProvider theme={theme}>
