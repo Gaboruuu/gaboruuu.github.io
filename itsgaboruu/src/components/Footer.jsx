@@ -116,7 +116,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Linkedin
+            LinkedIn
           </Typography>
           <Typography
             variant="body2"

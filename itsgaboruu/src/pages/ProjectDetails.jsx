@@ -261,54 +261,56 @@ function ProjectDetails() {
             </Box>
           </Box>
 
-          {/* Gallery / Screenshots */}
-          <Box ref={galleryRef} sx={{ py: 8, px: 2 }}>
-            <Typography
-              variant="h6"
-              gutterBottom
-              color="textSecondary"
-              sx={{
-                textAlign: "start",
-                mb: 2,
-                transform: isGalleryVisible
-                  ? "translateY(0)"
-                  : "translateY(20px)",
-                opacity: isGalleryVisible ? 1 : 0,
-                transition: "all 0.8s ease",
-              }}
-            >
-              {t("projectDetails.gallery")}
-            </Typography>
-            <Box
-              sx={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 2,
-                justifyContent: "center",
-              }}
-            >
-              {project.images.map((imgSrc, index) => (
-                <img
-                  key={index}
-                  src={imgSrc}
-                  alt={`${project.title} screenshot ${index + 1}`}
-                  onClick={() => setSelectedImage(imgSrc)}
-                  style={{
-                    width: "calc(50% - 16px)",
-                    borderRadius: 8,
-                    cursor: "pointer",
-                    transform: isGalleryVisible ? "scale(1)" : "scale(0.9)",
-                    opacity: isGalleryVisible ? 1 : 0,
-                    transition: `all 0.5s ease ${index * 0.1 + 0.2}s`,
-                  }}
-                  onMouseEnter={(e) =>
-                    (e.target.style.transform = "scale(1.02)")
-                  }
-                  onMouseLeave={(e) => (e.target.style.transform = "scale(1)")}
-                />
-              ))}
+          {/* Gallery / Screenshots (hidden until the project has screenshots) */}
+          {project.images.length > 0 && (
+            <Box ref={galleryRef} sx={{ py: 8, px: 2 }}>
+              <Typography
+                variant="h6"
+                gutterBottom
+                color="textSecondary"
+                sx={{
+                  textAlign: "start",
+                  mb: 2,
+                  transform: isGalleryVisible
+                    ? "translateY(0)"
+                    : "translateY(20px)",
+                  opacity: isGalleryVisible ? 1 : 0,
+                  transition: "all 0.8s ease",
+                }}
+              >
+                {t("projectDetails.gallery")}
+              </Typography>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 2,
+                  justifyContent: "center",
+                }}
+              >
+                {project.images.map((imgSrc, index) => (
+                  <img
+                    key={index}
+                    src={imgSrc}
+                    alt={`${project.title} screenshot ${index + 1}`}
+                    onClick={() => setSelectedImage(imgSrc)}
+                    style={{
+                      width: "calc(50% - 16px)",
+                      borderRadius: 8,
+                      cursor: "pointer",
+                      transform: isGalleryVisible ? "scale(1)" : "scale(0.9)",
+                      opacity: isGalleryVisible ? 1 : 0,
+                      transition: `all 0.5s ease ${index * 0.1 + 0.2}s`,
+                    }}
+                    onMouseEnter={(e) =>
+                      (e.target.style.transform = "scale(1.02)")
+                    }
+                    onMouseLeave={(e) => (e.target.style.transform = "scale(1)")}
+                  />
+                ))}
+              </Box>
             </Box>
-          </Box>
+          )}
 
           {/* Links */}
           <Box ref={linksRef} sx={{ py: 8, px: 2 }}>

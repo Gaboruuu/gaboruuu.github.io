@@ -20,9 +20,9 @@ const projectsData = [
     link: "/projects/hourglass",
     title: "Hourglass",
     descriptionShort:
-      "An advanced time-tracking application designed for gatcha games events.",
+      "An advanced time-tracking application designed for gacha game events.",
     descriptionLong: [
-      "Hourglass is a mobile application developed using React Native that helps users track time-limited events in gatcha games. It features customizable timers, notifications, and an intuitive user interface to ensure players never miss important in-game events.",
+      "Hourglass is a mobile application developed using React Native that helps users track time-limited events in gacha games. It features customizable timers, notifications, and an intuitive user interface to ensure players never miss important in-game events.",
       "The app allows users to set multiple timers for different events, view countdowns, and receive alerts when events are about to start or end. It is designed to be lightweight and efficient, making it perfect for gamers on the go.",
       "By far my most complex application, it helped me to improve my skills in React Native and TypeScript development.",
     ],
@@ -51,7 +51,7 @@ const projectsData = [
     link: "/projects/project-vault",
     title: "Project Vault",
     descriptionShort:
-      "A early verion of a personal portfolio website to showcase my projects and skills.",
+      "An early version of my personal portfolio website to showcase my projects and skills.",
     descriptionLong: [
       "Project Vault is the early version of my personal portfolio website designed to showcase my projects, skills, and experience as a developer. The website features a clean and modern design, with easy navigation and responsive layout to ensure optimal viewing on all devices.",
       "Its initial purpose was to familiarize myself with React and Material-UI, while also providing a platform to present my work to potential employers and collaborators.",
@@ -64,7 +64,7 @@ const projectsData = [
       "Clean and modern UI",
       "Project showcase",
     ],
-    images: [placeholderImg, placeholderImg, placeholderImg, placeholderImg],
+    images: [],
     githubUrl: "https://github.com/Gaboruuu/Project-Vault-Redesign",
     liveUrl: "",
     featured: true,
@@ -77,10 +77,10 @@ const projectsData = [
     title: "Battle Ship",
     descriptionShort: "A classic Battleship game implemented in Python.",
     descriptionLong: [
-      "This is a console-based implementation of the classic Battleship game using Python and Pygame",
+      "This is a console-based implementation of the classic Battleship game using Python and Pygame.",
       "The game features a graphical interface created with Pygame, allowing players to place their ships and make guesses on a grid.",
-      "The player can customize the number and size of the ships as well as the board size",
-      "The game is played agains a simple implemented AI.",
+      "The player can customize the number and size of the ships as well as the board size.",
+      "The game is played against a simple AI.",
     ],
     technologies: ["Python", "Pygame"],
     thumbnail: battle_ship_thumbnail,
@@ -102,10 +102,10 @@ const projectsData = [
     link: "/projects/local-movie-qt",
     title: "Local Movie QT",
     descriptionShort:
-      "An C++/Qt application for managing a local movie collection.",
+      "A C++/Qt application for managing a local movie collection.",
     descriptionLong: [
-      "Local Movie QT is a desktop application developed using C++ and the Qt framework that simulate a simple local movie database manager.",
-      "The app in devided into two main sections: admin and user section. The admin section allows users to add, edit, and delete movie entries, while the user section enables users to browse, add to watchlist, and rate movies as well as play the trailers.",
+      "Local Movie QT is a desktop application developed using C++ and the Qt framework that simulates a simple local movie database manager.",
+      "The app is divided into two main sections: admin and user. The admin section allows users to add, edit, and delete movie entries, while the user section enables users to browse, add to watchlist, and rate movies as well as play the trailers.",
       "While the application is functional, it is primarily a learning project to enhance my skills in C++ and Qt development.",
     ],
     technologies: ["C++", "Qt"],
@@ -139,7 +139,7 @@ const projectsData = [
     ],
     technologies: ["Java", "JavaFX", "MVC"],
     thumbnail: placeholderImg,
-    images: [placeholderImg, placeholderImg],
+    images: [],
     githubUrl: "https://github.com/Gaboruuu/Interpreter",
     liveUrl: "",
     featured: false,
