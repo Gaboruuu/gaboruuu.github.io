@@ -28,6 +28,11 @@ const darkPalette = {
   headingGradient: { start: "#8800FF", middle: "#7461B3", end: "#8800FF" },
   sectionTint: "rgba(136, 0, 255, 0.05)", // faint purple band behind sections
   headerBorder: "grey",
+  tag: {
+    bg: "rgba(138, 43, 226, 0.12)",
+    border: "rgba(138, 43, 226, 0.35)",
+    text: "#C4A1F5", // light violet: readable on near-black
+  },
 };
 
 const darkShadows = {
@@ -71,6 +76,11 @@ const lightPalette = {
   headingGradient: { start: "#8800FF", middle: "#7461B3", end: "#8800FF" },
   sectionTint: "rgba(136, 0, 255, 0.05)",
   headerBorder: "rgba(76, 29, 149, 0.12)",
+  tag: {
+    bg: "rgba(124, 58, 237, 0.08)",
+    border: "rgba(124, 58, 237, 0.25)",
+    text: "#6D28D9",
+  },
 };
 
 const lightShadows = {

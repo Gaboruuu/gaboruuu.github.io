@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next";
 import projectsData, { localizeProject } from "../data/projectsData";
 import { useState } from "react";
 import useScrollAnimation from "../hooks/useScrollAnimation";
+import Tag from "../components/Tag";
 import { Close, CheckCircle } from "@mui/icons-material";
 
 function ProjectDetails() {
@@ -147,21 +148,8 @@ function ProjectDetails() {
                 transition: "all 0.8s ease 0.2s",
               }}
             >
-              {project.technologies.map((tech, index) => (
-                <Box
-                  key={index}
-                  sx={{
-                    px: 2,
-                    py: 1,
-                    borderRadius: 1,
-                    backgroundColor: theme.palette.primary.main,
-                    color: theme.palette.background.default,
-                    fontSize: "0.875rem",
-                    fontWeight: "bold",
-                  }}
-                >
-                  {tech}
-                </Box>
+              {project.technologies.map((tech) => (
+                <Tag key={tech} label={tech} size="medium" />
               ))}
             </Box>
           </Box>

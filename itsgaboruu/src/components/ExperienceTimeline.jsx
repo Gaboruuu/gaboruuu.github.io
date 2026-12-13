@@ -1,5 +1,6 @@
 import React from "react";
-import { Box, Typography, useTheme, useMediaQuery, Chip } from "@mui/material";
+import { Box, Typography, useTheme, useMediaQuery } from "@mui/material";
+import Tag from "./Tag";
 import { School, Work, LocationOn } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 
@@ -135,17 +136,7 @@ export default function ExperienceTimeline({ isVisible }) {
                     isMobile={isMobile}
                   />
                 ) : (
-                  <Chip
-                    label={date}
-                    size="small"
-                    sx={{
-                      bgcolor: `${theme.palette.primary.main}18`,
-                      color: theme.palette.primary.main,
-                      border: `1px solid ${theme.palette.primary.main}40`,
-                      fontWeight: 600,
-                      fontSize: "0.78rem",
-                    }}
-                  />
+                  <Tag label={date} sx={{ fontSize: "0.78rem" }} />
                 )}
               </Box>
             )}
@@ -198,17 +189,7 @@ export default function ExperienceTimeline({ isVisible }) {
                     isMobile={isMobile}
                   />
                 ) : (
-                  <Chip
-                    label={date}
-                    size="small"
-                    sx={{
-                      bgcolor: `${theme.palette.primary.main}18`,
-                      color: theme.palette.primary.main,
-                      border: `1px solid ${theme.palette.primary.main}40`,
-                      fontWeight: 600,
-                      fontSize: "0.78rem",
-                    }}
-                  />
+                  <Tag label={date} sx={{ fontSize: "0.78rem" }} />
                 )}
               </Box>
             )}
@@ -271,17 +252,7 @@ function TimelineCard({
       {/* Date chip on mobile */}
       {isMobile && (
         <Box sx={{ mb: 1.5 }}>
-          <Chip
-            label={date}
-            size="small"
-            sx={{
-              bgcolor: `${theme.palette.primary.main}18`,
-              color: theme.palette.primary.main,
-              border: `1px solid ${theme.palette.primary.main}40`,
-              fontWeight: 600,
-              fontSize: "0.72rem",
-            }}
-          />
+          <Tag label={date} sx={{ fontSize: "0.72rem" }} />
         </Box>
       )}
 

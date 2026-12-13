@@ -10,6 +10,7 @@ import {
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { localizeProject } from "../data/projectsData";
+import Tag from "./Tag";
 
 export default function ProjectCard({ project: rawProject, variant = "default", sx }) {
   const theme = useTheme();
@@ -119,19 +120,7 @@ export default function ProjectCard({ project: rawProject, variant = "default", 
       >
         <Box sx={{ display: "flex", gap: 0.5, flexWrap: "wrap" }}>
           {project.technologies.map((tech) => (
-            <Box
-              key={tech}
-              sx={{
-                px: 1,
-                py: 0.3,
-                fontSize: "0.7rem",
-                color: theme.palette.text.primary,
-                borderColor: theme.palette.primary.main,
-                border: "1px solid",
-              }}
-            >
-              {tech}
-            </Box>
+            <Tag key={tech} label={tech} />
           ))}
         </Box>
       </CardActions>
