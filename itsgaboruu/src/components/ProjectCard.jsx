@@ -21,7 +21,6 @@ export default function ProjectCard({ project: rawProject, variant = "default", 
   const variantStyles = {
     default: {
       background: theme.palette.background.paper,
-      height: 350,
       "&:hover": {
         transform: "translateY(-8px)",
         transition: "all 0.3s ease",
@@ -31,7 +30,6 @@ export default function ProjectCard({ project: rawProject, variant = "default", 
     featured: {
       background: theme.palette.background.paper,
       border: `1px solid ${theme.palette.divider}`,
-      height: 300,
     },
   };
 
@@ -45,6 +43,8 @@ export default function ProjectCard({ project: rawProject, variant = "default", 
         backdropFilter: "blur(10px)",
         maxWidth: 400,
         width: "100%",
+        // Stretch to the tallest card in the row so all cards match
+        height: "100%",
         borderRadius: 3,
         boxShadow: theme.custom.shadows.card,
         display: "flex",
@@ -63,7 +63,10 @@ export default function ProjectCard({ project: rawProject, variant = "default", 
     >
       <Box
         sx={{
-          height: variant === "featured" ? "70%" : "55%",
+          // Fixed image height keeps every title on the same line,
+          // even when one card's tags wrap onto a second row
+          height: variant === "featured" ? 210 : 190,
+          flexShrink: 0,
           overflow: "hidden",
           p: 0,
           borderRadius: variant === "featured" ? 3 : 0,
@@ -116,9 +119,17 @@ export default function ProjectCard({ project: rawProject, variant = "default", 
           pt: 0,
           pb: 2,
           px: 2,
+          justifyContent: variant === "featured" ? "center" : "flex-start",
         }}
       >
-        <Box sx={{ display: "flex", gap: 0.5, flexWrap: "wrap" }}>
+        <Box
+          sx={{
+            display: "flex",
+            gap: 0.5,
+            flexWrap: "wrap",
+            justifyContent: variant === "featured" ? "center" : "flex-start",
+          }}
+        >
           {project.technologies.map((tech) => (
             <Tag key={tech} label={tech} />
           ))}
