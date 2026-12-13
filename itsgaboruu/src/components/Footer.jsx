@@ -1,6 +1,7 @@
 import React from "react";
 import { Box, Typography, useTheme } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 export default function Footer() {
   const theme = useTheme();
@@ -63,11 +64,12 @@ export default function Footer() {
             sx={{
               mb: 1,
               cursor: "pointer",
+              display: "block",
+              textDecoration: "none",
               "&:hover": { color: theme.palette.text.primary },
             }}
-            onClick={() => {
-              window.location.href = "/";
-            }}
+            component={Link}
+            to="/"
           >
             {t("nav.home")}
           </Typography>
@@ -77,11 +79,12 @@ export default function Footer() {
             sx={{
               mb: 1,
               cursor: "pointer",
+              display: "block",
+              textDecoration: "none",
               "&:hover": { color: theme.palette.text.primary },
             }}
-            onClick={() => {
-              window.location.href = "/projects";
-            }}
+            component={Link}
+            to="/projects"
           >
             {t("nav.projects")}
           </Typography>
@@ -103,15 +106,15 @@ export default function Footer() {
             color="textSecondary"
             sx={{
               cursor: "pointer",
+              display: "block",
+              textDecoration: "none",
               mb: 1,
               "&:hover": { color: theme.palette.text.primary },
             }}
-            onClick={() => {
-              window.open(
-                "https://www.linkedin.com/in/gabriel-gabor-123456789/",
-                "_blank"
-              );
-            }}
+            component="a"
+            href="https://www.linkedin.com/in/gabriel-gabor-9864a6354/"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Linkedin
           </Typography>
@@ -120,12 +123,15 @@ export default function Footer() {
             color="textSecondary"
             sx={{
               cursor: "pointer",
+              display: "block",
+              textDecoration: "none",
               mb: 1,
               "&:hover": { color: theme.palette.text.primary },
             }}
-            onClick={() => {
-              window.open("https://github.com/gaboruuu", "_blank");
-            }}
+            component="a"
+            href="https://github.com/gaboruuu"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             GitHub
           </Typography>
@@ -134,12 +140,13 @@ export default function Footer() {
             color="textSecondary"
             sx={{
               cursor: "pointer",
+              display: "block",
+              textDecoration: "none",
               mb: 1,
               "&:hover": { color: theme.palette.text.primary },
             }}
-            onClick={() => {
-              window.location.href = "mailto:gabriel.gabor2016@gmail.com";
-            }}
+            component="a"
+            href="mailto:gabriel.gabor2016@gmail.com"
           >
             {t("footer.email")}
           </Typography>

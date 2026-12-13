@@ -7,6 +7,7 @@ import {
   Box,
   useTheme,
 } from "@mui/material";
+import { Link } from "react-router-dom";
 
 export default function ProjectCard({ project, variant = "default", sx }) {
   const theme = useTheme();
@@ -31,7 +32,10 @@ export default function ProjectCard({ project, variant = "default", sx }) {
 
   return (
     <Card
+      component={Link}
+      to={project.link}
       sx={{
+        textDecoration: "none",
         // Base styles (common to all variants)
         backdropFilter: "blur(10px)",
         maxWidth: 400,
@@ -51,9 +55,6 @@ export default function ProjectCard({ project, variant = "default", sx }) {
           transform: "translateY(-8px) scale(0.95)",
         },
       }}
-      onClick={() => {
-        window.location.href = project.link;
-      }}
     >
       <Box
         sx={{
@@ -66,7 +67,7 @@ export default function ProjectCard({ project, variant = "default", sx }) {
         <CardMedia
           component="img"
           image={project.thumbnail}
-          alt="Project thumbnail"
+          alt={`${project.title} thumbnail`}
           sx={{
             height: "100%",
             width: "100%",
