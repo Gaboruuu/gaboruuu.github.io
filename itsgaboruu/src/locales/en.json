@@ -6,7 +6,7 @@
   },
   "home": {
     "title": "Software Engineer",
-    "subtitle": "CS Student",
+    "subtitle": "Computer Science Student",
     "location": "Based in Romania",
     "description": "I engineer scalable software solutions across diverse platforms. Driven by a strong foundation in computer science and a rapid learning curve, I focus on turning complex requirements into clean, maintainable, and high-performing products.",
     "contactButton": "Contact Me",
@@ -38,13 +38,17 @@
     "email": "Email"
   },
   "skills": {
-    "categories": {
-      "Frontend": "Frontend",
-      "Languages": "Languages",
-      "Backend": "Backend",
-      "Mobile": "Mobile",
-      "Desktop": "Desktop",
-      "Database": "Database"
+    "languages": {
+      "title": "Languages",
+      "subtitle": "Syntax & Structure"
+    },
+    "frameworks": {
+      "title": "Frameworks & Technologies",
+      "subtitle": "Tools & Environments"
+    },
+    "databases": {
+      "title": "Databases & Tools",
+      "subtitle": "Data Storage & Version Control"
     }
   }
 }

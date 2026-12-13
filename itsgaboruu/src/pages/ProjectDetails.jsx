@@ -10,15 +10,16 @@ import {
 } from "@mui/material";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import projectsData from "../data/projectsData";
+import projectsData, { localizeProject } from "../data/projectsData";
 import { useState, useEffect, useRef } from "react";
 import { Close, CheckCircle } from "@mui/icons-material";
 
 function ProjectDetails() {
   const theme = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const params = useParams();
-  const project = projectsData.find((p) => p.link === `/projects/${params.id}`);
+  const found = projectsData.find((p) => p.link === `/projects/${params.id}`);
+  const project = found && localizeProject(found, i18n.language);
   const [selectedImage, setSelectedImage] = useState(null);
 
   // Scroll animation hook

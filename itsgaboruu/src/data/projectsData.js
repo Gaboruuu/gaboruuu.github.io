@@ -159,4 +159,106 @@ const projectsData = [
   },
 ];
 
+// Romanian versions of the translatable fields, keyed by project id.
+// A missing field falls back to the English one.
+const projectsDataRo = {
+  1: {
+    descriptionShort:
+      "O aplicație avansată de urmărire a timpului, concepută pentru evenimentele din jocurile gacha.",
+    descriptionLong: [
+      "Hourglass este o aplicație mobilă dezvoltată în React Native care îi ajută pe utilizatori să urmărească evenimentele limitate în timp din jocurile gacha. Include temporizatoare personalizabile, notificări și o interfață intuitivă, astfel încât jucătorii să nu rateze niciodată evenimentele importante din joc.",
+      "Aplicația permite setarea mai multor temporizatoare pentru evenimente diferite, afișarea numărătorilor inverse și primirea de alerte când evenimentele sunt pe cale să înceapă sau să se încheie. Este concepută să fie ușoară și eficientă, perfectă pentru jucătorii mereu în mișcare.",
+      "Este de departe cea mai complexă aplicație a mea și m-a ajutat să îmi îmbunătățesc abilitățile de dezvoltare în React Native și TypeScript.",
+    ],
+    keyFeatures: [
+      "Temporizatoare personalizabile",
+      "Notificări push",
+      "Interfață ușor de folosit",
+      "Suport pentru fusuri orare",
+      "Ușoară și eficientă",
+      "Funcționare offline",
+      "Istoricul evenimentelor",
+      "Personalizarea temei",
+      "Filtrarea și sortarea evenimentelor",
+      "Compatibilitate cross-platform (iOS și Android)",
+    ],
+  },
+  2: {
+    descriptionShort:
+      "O versiune timpurie a site-ului meu de portofoliu, pentru prezentarea proiectelor și abilităților mele.",
+    descriptionLong: [
+      "Project Vault este versiunea timpurie a site-ului meu de portofoliu, creat pentru a-mi prezenta proiectele, abilitățile și experiența de dezvoltator. Site-ul are un design curat și modern, o navigare ușoară și un layout responsive pentru o afișare optimă pe toate dispozitivele.",
+      "Scopul său inițial a fost să mă familiarizez cu React și Material-UI, oferind în același timp o platformă în care să îmi prezint munca potențialilor angajatori și colaboratori.",
+      "Ulterior a servit doar ca fundație pentru site-ul actual, pe care îl vizitezi chiar acum.",
+    ],
+    keyFeatures: [
+      "Design responsive pentru toate dispozitivele",
+      "Interfață curată și modernă",
+      "Prezentarea proiectelor",
+    ],
+  },
+  3: {
+    descriptionShort: "Jocul clasic Battleship implementat în Python.",
+    descriptionLong: [
+      "Aceasta este o implementare în consolă a clasicului joc Battleship, realizată în Python și Pygame.",
+      "Jocul are o interfață grafică creată cu Pygame, care le permite jucătorilor să își plaseze navele și să ghicească pozițiile pe o grilă.",
+      "Jucătorul poate personaliza numărul și dimensiunea navelor, precum și dimensiunea tablei de joc.",
+      "Jocul se joacă împotriva unui AI simplu.",
+    ],
+    keyFeatures: [
+      "Mod single-player",
+      "Adversar AI",
+      "Interfață grafică",
+      "Interfață în consolă",
+      "Setări de joc personalizabile",
+    ],
+  },
+  4: {
+    descriptionShort:
+      "O aplicație C++/Qt pentru gestionarea unei colecții locale de filme.",
+    descriptionLong: [
+      "Local Movie QT este o aplicație desktop dezvoltată în C++ și Qt care simulează un manager simplu pentru o bază de date locală de filme.",
+      "Aplicația este împărțită în două secțiuni principale: administrator și utilizator. Secțiunea de administrator permite adăugarea, editarea și ștergerea filmelor, iar secțiunea de utilizator permite răsfoirea filmelor, adăugarea lor în watchlist, evaluarea lor și redarea trailerelor.",
+      "Deși aplicația este funcțională, este în primul rând un proiect de învățare, menit să îmi îmbunătățească abilitățile în C++ și Qt.",
+    ],
+    keyFeatures: [
+      "Secțiuni de administrator și utilizator",
+      "Gestionarea filmelor (adăugare, editare, ștergere)",
+      "Funcționalitate de watchlist",
+      "Sistem de evaluare a filmelor",
+      "Redarea trailerelor",
+      "Ușoară și eficientă",
+      "Exportul listei de filme în CSV și HTML",
+      "Căutarea și filtrarea filmelor",
+    ],
+  },
+  5: {
+    descriptionShort:
+      "Un interpretor complet funcțional pentru un limbaj de programare didactic, construit în Java cu o interfață JavaFX.",
+    descriptionLong: [
+      "Acest interpretor execută programe scrise într-un limbaj didactic propriu, cu suport pentru declararea variabilelor, expresii aritmetice și logice, instrucțiuni condiționale, bucle și gestionarea memoriei heap cu garbage collection.",
+      "Proiectul implementează un model de execuție multi-threaded folosind ExecutorService din Java, în care programele pot crea fire de execuție noi prin instrucțiunea fork. Fiecare fir are propria stivă de execuție și tabelă de simboluri, dar partajează un heap comun, un buffer de ieșire și o tabelă de lock-uri pentru excludere mutuală.",
+      "Construită pe o arhitectură MVC curată, aplicația are o interfață JavaFX care le permite utilizatorilor să aleagă dintre programe predefinite și să le execute pas cu pas, urmărind în timp real starea stivei de execuție, a tabelei de simboluri, a heap-ului și a ieșirii.",
+    ],
+    keyFeatures: [
+      "Execuția unui limbaj didactic propriu",
+      "Stări de program multi-threaded prin fork",
+      "Memorie heap cu garbage collection",
+      "Verificarea tipurilor înainte de execuție",
+      "Primitive de sincronizare lock/unlock",
+      "Suport pentru operații I/O cu fișiere",
+      "Execuție pas cu pas în interfață",
+      "Vizualizarea stării în timp real",
+      "18 tipuri de instrucțiuni",
+      "Selector de programe cu mai multe exemple",
+    ],
+  },
+};
+
+// Returns the project with its text fields in the given language.
+export const localizeProject = (project, language) =>
+  language?.startsWith("ro")
+    ? { ...project, ...projectsDataRo[project.id] }
+    : project;
+
 export default projectsData;

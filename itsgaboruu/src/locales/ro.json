@@ -38,13 +38,17 @@
     "email": "Email"
   },
   "skills": {
-    "categories": {
-      "Frontend": "Frontend",
-      "Languages": "Limbaje",
-      "Backend": "Backend",
-      "Mobile": "Mobil",
-      "Desktop": "Desktop",
-      "Database": "Baze de Date"
+    "languages": {
+      "title": "Limbaje",
+      "subtitle": "Sintaxă & Structură"
+    },
+    "frameworks": {
+      "title": "Framework-uri & Tehnologii",
+      "subtitle": "Unelte & Medii de lucru"
+    },
+    "databases": {
+      "title": "Baze de Date & Unelte",
+      "subtitle": "Stocarea datelor & Controlul versiunilor"
     }
   }
 }

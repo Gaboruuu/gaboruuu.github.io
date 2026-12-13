@@ -8,9 +8,13 @@ import {
   useTheme,
 } from "@mui/material";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { localizeProject } from "../data/projectsData";
 
-export default function ProjectCard({ project, variant = "default", sx }) {
+export default function ProjectCard({ project: rawProject, variant = "default", sx }) {
   const theme = useTheme();
+  const { i18n } = useTranslation();
+  const project = localizeProject(rawProject, i18n.language);
 
   // Define variant styles
   const variantStyles = {

@@ -44,8 +44,6 @@ import Footer from "../components/Footer";
 
 const skillsData = {
   languages: {
-    title: "Languages",
-    subtitle: "Syntax & Structure",
     skills: [
       { Icon: SiCplusplus, name: "C++", color: "#00599C" },
       { Icon: TbBrandCSharp, name: "C#", color: "#239120" },
@@ -59,8 +57,6 @@ const skillsData = {
     ],
   },
   frameworks: {
-    title: "Frameworks & Technologies",
-    subtitle: "Tools & Environments",
     skills: [
       { Icon: SiReact, name: "React", color: "#61DAFB" },
       { Icon: SiReact, name: "React Native", color: "#61DAFB" },
@@ -72,8 +68,6 @@ const skillsData = {
     ],
   },
   databases: {
-    title: "Databases & Tools",
-    subtitle: "Data Storage & Version Control",
     skills: [
       { Icon: SiMysql, name: "MySQL", color: "#4479A1" },
       { Icon: TbSql, name: "SQL", color: "#CC2927" },
@@ -274,7 +268,7 @@ export default function Home() {
                       letterSpacing: "0.05em",
                     }}
                   >
-                    Software Engineer
+                    {t("home.title")}
                   </Typography>
                   <Box
                     sx={{
@@ -294,7 +288,7 @@ export default function Home() {
                       letterSpacing: "0.05em",
                     }}
                   >
-                    Computer Science Student
+                    {t("home.subtitle")}
                   </Typography>
                 </Box>
               </Box>
@@ -557,7 +551,7 @@ export default function Home() {
                     mb: 0.5,
                   }}
                 >
-                  {category.title}
+                  {t(`skills.${key}.title`)}
                 </Typography>
                 <Typography
                   variant="caption"
@@ -567,7 +561,7 @@ export default function Home() {
                     fontStyle: "italic",
                   }}
                 >
-                  {category.subtitle}
+                  {t(`skills.${key}.subtitle`)}
                 </Typography>
               </Box>
 
