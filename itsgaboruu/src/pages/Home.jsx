@@ -7,7 +7,6 @@ import {
   useTheme,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import Aurora from "../components/Aurora";
 import AnimatedGradientText from "../components/AnimatedGradientText";
 import { Avatar } from "@mui/material";
 import me from "../assets/images/me_bg.png";
@@ -91,22 +90,10 @@ export default function Home() {
           height: "100vh",
           position: "relative",
           overflow: "hidden",
-          // bgcolor: theme.palette.background.default,
+          // Soft purple glow behind the photo and name (plain CSS, no WebGL)
+          background: theme.palette.heroGlow,
         }}
       >
-        {/* The aurora is tuned for a black background; skip it in light mode */}
-        {theme.palette.mode === "dark" && (
-          <Aurora
-            colorStops={[
-              theme.palette.primary.main,
-              theme.palette.background.default,
-              theme.palette.primary.main,
-            ]}
-            blend={0.5}
-            amplitude={1}
-            speed={0.5}
-          />
-        )}
         <Box
           sx={{
             position: "absolute",

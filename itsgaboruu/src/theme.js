@@ -33,6 +33,8 @@ const darkPalette = {
   headingGradient: { start: "#8800FF", middle: "#7461B3", end: "#8800FF" },
   sectionTint: "rgba(136, 0, 255, 0.05)", // faint purple band behind sections
   headerBorder: "grey",
+  heroGlow:
+    "radial-gradient(ellipse 55% 45% at 35% 45%, rgba(138, 43, 226, 0.28), transparent 70%), radial-gradient(ellipse 45% 35% at 75% 30%, rgba(217, 70, 239, 0.12), transparent 70%)",
   tag: {
     bg: "rgba(138, 43, 226, 0.12)",
     border: "rgba(138, 43, 226, 0.35)",
@@ -81,6 +83,8 @@ const lightPalette = {
   headingGradient: { start: "#8800FF", middle: "#7461B3", end: "#8800FF" },
   sectionTint: "rgba(136, 0, 255, 0.05)",
   headerBorder: "rgba(76, 29, 149, 0.12)",
+  heroGlow:
+    "radial-gradient(ellipse 55% 45% at 35% 45%, rgba(124, 58, 237, 0.16), transparent 70%), radial-gradient(ellipse 45% 35% at 75% 30%, rgba(192, 38, 211, 0.08), transparent 70%)",
   tag: {
     bg: "rgba(124, 58, 237, 0.08)",
     border: "rgba(124, 58, 237, 0.25)",
