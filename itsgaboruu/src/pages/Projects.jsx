@@ -17,7 +17,6 @@ function Projects() {
         align="center"
         sx={{
           fontWeight: "bold",
-          fontFamily: "Arial Black",
           transform: areProjectsVisible ? "translateY(0)" : "translateY(-20px)",
           opacity: areProjectsVisible ? 1 : 0,
           transition: "all 0.5s ease",

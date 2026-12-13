@@ -43,7 +43,6 @@ function ProjectDetails() {
               sx={{
                 color: theme.palette.text.primary,
                 fontWeight: "bold",
-                fontFamily: "Arial Black",
                 transform: isTitleVisible
                   ? "translateY(0)"
                   : "translateY(-20px)",

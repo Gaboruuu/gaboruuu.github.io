@@ -23,7 +23,6 @@ export default function AnimatedGradientText({
         textAlign: "center",
         backgroundClip: "text",
         animation: "shine 5s linear infinite",
-        fontFamily: "Arial Black",
         "@keyframes shine": {
           "0%": { backgroundPosition: "0% center" },
           "100%": { backgroundPosition: "200% center" },

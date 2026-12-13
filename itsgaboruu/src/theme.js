@@ -1,5 +1,10 @@
 import { createTheme } from "@mui/material/styles";
 
+// Fonts are bundled with the site (see the @fontsource-variable imports in index.js)
+const bodyFont = '"Inter Variable", "Helvetica", "Arial", sans-serif';
+const headingFont = '"Space Grotesk Variable", "Inter Variable", "Helvetica", sans-serif';
+const heading = { fontFamily: headingFont, letterSpacing: "-0.02em" };
+
 // Dark: "Cyberpunk Dev" - near-black with a violet accent
 const darkPalette = {
   mode: "dark",
@@ -98,7 +103,13 @@ export const createAppTheme = (mode = "dark") => {
     // Custom shadow tokens: theme.custom.shadows.card / .popover / .icon
     custom: { shadows },
     typography: {
-      fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+      fontFamily: bodyFont,
+      h1: { ...heading, fontWeight: 700 },
+      h2: { ...heading, fontWeight: 700 },
+      h3: { ...heading, fontWeight: 700 },
+      h4: { ...heading, fontWeight: 600 },
+      h5: { ...heading, fontWeight: 600 },
+      h6: { ...heading, fontWeight: 600, letterSpacing: "-0.01em" },
     },
     components: {
       MuiCssBaseline: {
