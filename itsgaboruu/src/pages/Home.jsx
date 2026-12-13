@@ -20,6 +20,7 @@ import { GitHub, LinkedIn, Download } from "@mui/icons-material";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import ProjectsSection from "../components/ProjectsSection";
+import ExperienceTimeline from "../components/ExperienceTimeline";
 import {
   SiReact,
   SiNodedotjs,
@@ -424,8 +425,51 @@ export default function Home() {
         />
       </Box>
 
-      {/* Education Section */}
-      <Box></Box>
+      {/* Experience & Education Section */}
+      <Box
+        ref={educationRef}
+        sx={{
+          py: { xs: 8, md: 12 },
+          px: { xs: 2, sm: 3, md: 4 },
+          position: "relative",
+        }}
+      >
+        <AnimatedGradientText
+          variant="h3"
+          colors={{ start: "#8800ffff", middle: "#7461b3ff", end: "#8800ffff" }}
+          sx={{
+            textAlign: "center",
+            transform: isEducationVisible
+              ? "translateY(0)"
+              : "translateY(20px)",
+            opacity: isEducationVisible ? 1 : 0,
+            transition: "all 1s ease",
+            mb: 3,
+            fontSize: { xs: "2.5rem", sm: "2.5rem", md: "3rem" },
+          }}
+        >
+          {t("home.experienceTitle")}
+        </AnimatedGradientText>
+        <Typography
+          variant="body1"
+          color={theme.palette.text.secondary}
+          sx={{
+            textAlign: "center",
+            mb: 6,
+            maxWidth: "600px",
+            margin: "0 auto",
+            marginBottom: 6,
+            transform: isEducationVisible
+              ? "translateY(0)"
+              : "translateY(20px)",
+            opacity: isEducationVisible ? 1 : 0,
+            transition: "all 1s ease 0.2s",
+          }}
+        >
+          {t("home.experienceDesc")}
+        </Typography>
+        <ExperienceTimeline isVisible={isEducationVisible} />
+      </Box>
       {/* Skills Section */}
       <Box
         ref={skillsRef}

@@ -14,7 +14,9 @@
     "featuredProjects": "Featured Projects",
     "featuredProjectsDesc": "A selection of my recent work showcasing my skills and experience.",
     "skillsTitle": "My Skills & Technologies",
-    "skillsDesc": "Technologies and tools I've worked with across various projects"
+    "skillsDesc": "Technologies and tools I've worked with across various projects",
+    "experienceTitle": "Experience & Education",
+    "experienceDesc": "My professional journey and academic background"
   },
   "projects": {
     "title": "My Projects",

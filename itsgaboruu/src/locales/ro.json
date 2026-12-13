@@ -14,7 +14,9 @@
     "featuredProjects": "Proiecte Recomandate",
     "featuredProjectsDesc": "O selecție a proiectelor mele recente care îmi prezintă abilitățile și experiența.",
     "skillsTitle": "Abilitățile & Tehnologiile Mele",
-    "skillsDesc": "Tehnologii și instrumente cu care am lucrat în diverse proiecte"
+    "skillsDesc": "Tehnologii și instrumente cu care am lucrat în diverse proiecte",
+    "experienceTitle": "Experiență & Educație",
+    "experienceDesc": "Parcursul meu profesional și pregătirea academică"
   },
   "projects": {
     "title": "Proiectele Mele",
