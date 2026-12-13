@@ -6,19 +6,16 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
-import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import Aurora from "../components/Aurora";
 import AnimatedGradientText from "../components/AnimatedGradientText";
 import { Avatar } from "@mui/material";
-import theme from "../theme";
 import me from "../assets/images/me_bg.png";
 import cvPdf from "../assets/Gabor-Gabriel-CV.pdf";
 import "flag-icons/css/flag-icons.min.css";
-import { useState, useEffect } from "react";
+import useScrollAnimation from "../hooks/useScrollAnimation";
 import { GitHub, LinkedIn, Download } from "@mui/icons-material";
 import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
 import ProjectsSection from "../components/ProjectsSection";
 import ExperienceTimeline from "../components/ExperienceTimeline";
 import {
@@ -40,7 +37,6 @@ import {
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 import { TbSql, TbBrandCSharp } from "react-icons/tb";
-import Footer from "../components/Footer";
 
 const skillsData = {
   languages: {
@@ -79,31 +75,6 @@ const skillsData = {
 export default function Home() {
   const theme = useTheme();
   const { t } = useTranslation();
-  const useScrollAnimation = () => {
-    const [isVisible, setIsVisible] = useState(false);
-    const ref = useRef(null);
-    useEffect(() => {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-          }
-        },
-        { threshold: 0.1 },
-      );
-      if (ref.current) {
-        observer.observe(ref.current);
-      }
-
-      return () => {
-        if (ref.current) {
-          observer.unobserve(ref.current);
-        }
-      };
-    }, []);
-    return [ref, isVisible];
-  };
-
   const [introRef, introVisible] = useScrollAnimation();
   const [projectsRef, areProjectsVisible] = useScrollAnimation();
   const [educationRef, isEducationVisible] = useScrollAnimation();

@@ -11,7 +11,8 @@ import {
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import projectsData, { localizeProject } from "../data/projectsData";
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
+import useScrollAnimation from "../hooks/useScrollAnimation";
 import { Close, CheckCircle } from "@mui/icons-material";
 
 function ProjectDetails() {
@@ -21,32 +22,6 @@ function ProjectDetails() {
   const found = projectsData.find((p) => p.link === `/projects/${params.id}`);
   const project = found && localizeProject(found, i18n.language);
   const [selectedImage, setSelectedImage] = useState(null);
-
-  // Scroll animation hook
-  const useScrollAnimation = () => {
-    const [isVisible, setIsVisible] = useState(false);
-    const ref = useRef(null);
-    useEffect(() => {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-          }
-        },
-        { threshold: 0.1 }
-      );
-      if (ref.current) {
-        observer.observe(ref.current);
-      }
-
-      return () => {
-        if (ref.current) {
-          observer.unobserve(ref.current);
-        }
-      };
-    }, []);
-    return [ref, isVisible];
-  };
 
   const [titleRef, isTitleVisible] = useScrollAnimation();
   const [descriptionRef, isDescriptionVisible] = useScrollAnimation();

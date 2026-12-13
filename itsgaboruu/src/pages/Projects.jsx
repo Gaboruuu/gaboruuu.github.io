@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Box, Typography, useTheme } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import projectsData from "../data/projectsData";
-import ProjectCard from "../components/ProjectCard";
 import ProjectsSection from "../components/ProjectsSection";
 
 function Projects() {
@@ -18,7 +16,6 @@ function Projects() {
         variant="h2"
         align="center"
         sx={{
-          color: theme.palette.text.primary,
           fontWeight: "bold",
           fontFamily: "Arial Black",
           transform: areProjectsVisible ? "translateY(0)" : "translateY(-20px)",

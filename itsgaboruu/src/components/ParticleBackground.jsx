@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import { Box } from "@mui/material";
@@ -8,18 +8,11 @@ const ParticleBackground = () => {
   const [init, setInit] = useState(false);
 
   useEffect(() => {
-    console.log("Initializing particles engine...");
     initParticlesEngine(async (engine) => {
       await loadSlim(engine);
-      console.log("Engine loaded!");
     }).then(() => {
-      console.log("Init complete!");
       setInit(true);
     });
-  }, []);
-
-  const particlesLoaded = useCallback(async (container) => {
-    console.log("Particles container loaded:", container);
   }, []);
 
   const options = useMemo(
@@ -101,7 +94,6 @@ const ParticleBackground = () => {
     >
       <Particles
         id="tsparticles"
-        particlesLoaded={particlesLoaded}
         options={options}
       />
     </Box>
