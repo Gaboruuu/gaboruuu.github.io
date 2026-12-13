@@ -484,7 +484,7 @@ export default function Home() {
             maxWidth: "900px",
             margin: "0 auto",
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
+            gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" },
             gap: { xs: 3, md: 2.5 },
             py: 4,
             pt: 6,
@@ -542,7 +542,7 @@ export default function Home() {
               <Box
                 sx={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(3, 1fr)",
+                  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
                   gap: { xs: 1.5, md: 2 },
                   justifyItems: "center",
                   alignItems: "start",
@@ -554,8 +554,10 @@ export default function Home() {
                     key={index}
                     sx={{
                       position: "relative",
-                      width: { xs: 55, sm: 65, md: 70 },
-                      height: { xs: 55, sm: 65, md: 70 },
+                      // Scales down with the card on narrow screens, up to its full size
+                      width: "100%",
+                      maxWidth: { xs: 55, sm: 65, md: 70 },
+                      aspectRatio: "1",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
