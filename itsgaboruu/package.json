@@ -33,7 +33,7 @@
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
-    "postbuild": "node scripts/generate-sitemap.js"
+    "postbuild": "node scripts/generate-static-pages.js"
   },
   "eslintConfig": {
     "extends": [
